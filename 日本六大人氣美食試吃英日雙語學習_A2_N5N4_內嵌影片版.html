@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本六大人氣美食試吃英日雙語學習指南（EN A2 × JP N5–N4）</title>
+<style>
+  :root {
+    --bg: #fdf8f6;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #d97706;
+    --primary-dark: #b45309;
+    --primary-soft: #fffbeb;
+    --jp-color: #1e3a8a;
+    --jp-bg: #f0f7ff;
+    --reply-bg: #f8fafc;
+    --vocab-bg: #f0fdf4;
+    --vocab-border: #bbf7d0;
+    --vocab-text: #166534;
+    --guide-bg: #fff7ed;
+    --guide-border: #fed7aa;
+    --guide-text: #9a3412;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    color: var(--primary-dark);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .level-badge-top {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+    font-size: 0.78rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .search-input {
+    padding: 6px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    width: 190px;
+    outline: none;
+  }
+  .search-input:focus {
+    border-color: var(--primary);
+  }
+
+  .ctrl-btn {
+    background: var(--surface);
+    border: 1px solid #cbd5e1;
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.83rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .ctrl-btn:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+  .ctrl-btn.active {
+    background: var(--primary-dark);
+    color: #ffffff;
+    border-color: var(--primary-dark);
+  }
+
+  .test-btn {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+  }
+
+  .voice-badge {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 5px 9px;
+    border-radius: 6px;
+  }
+
+
+  /* Embedded YouTube Video Player */
+  .video-embed-box {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1px solid #fcd34d;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(217, 119, 6, 0.08);
+  }
+  .video-embed-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .video-embed-title {
+    font-weight: 700;
+    color: #92400e;
+    font-size: 1.02rem;
+  }
+  .video-responsive {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #0f172a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  .video-responsive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .chapter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .chapter-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-right: 4px;
+  }
+  .ts-btn {
+    background: #ffffff;
+    border: 1px solid #f59e0b;
+    color: #b45309;
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .ts-btn:hover {
+    background: #d97706;
+    color: #ffffff;
+  }
+  .video-note {
+    font-size: 0.8rem;
+    color: #78350f;
+    margin-top: 8px;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1240px;
+    margin: 24px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 265px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 68px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+
+  .sidebar h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 6px 10px;
+    margin-bottom: 3px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+
+  /* Main Container */
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 34px 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .hero {
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    margin: 0 0 10px 0;
+    font-size: 1.75rem;
+    color: var(--primary-dark);
+    line-height: 1.32;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .hero-tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .ht-jp { background: #dbeafe; color: #1e40af; }
+  .ht-en { background: #fef3c7; color: #92400e; }
+  .ht-food { background: #dcfce7; color: #166534; }
+
+  .hero-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .topic-section {
+    margin-bottom: 46px;
+    scroll-margin-top: 76px;
+  }
+
+  .sec-head-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(90deg, var(--primary-soft), transparent);
+    border-left: 4px solid var(--primary);
+    padding: 8px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+  }
+
+  h2.section-title {
+    margin: 0;
+    color: var(--primary-dark);
+    font-size: 1.3rem;
+  }
+
+  .level-pill {
+    background: #ffffff;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  .section-intro {
+    color: #334155;
+    margin: 0 0 14px 0;
+    font-size: 0.96rem;
+  }
+
+  /* Guide Facts Box */
+  .guide-box {
+    background: var(--guide-bg);
+    border: 1px solid var(--guide-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .guide-header {
+    font-weight: 700;
+    color: var(--guide-text);
+    font-size: 0.93rem;
+    margin-bottom: 8px;
+  }
+  .guide-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #7c2d12;
+    font-size: 0.91rem;
+  }
+  .guide-list li {
+    margin-bottom: 4px;
+  }
+
+  h3.sub-title {
+    margin: 22px 0 12px 0;
+    font-size: 1.06rem;
+    color: #334155;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 6px;
+  }
+
+  /* Vocabulary Grid */
+  .vocab-section {
+    background: var(--vocab-bg);
+    border: 1px solid var(--vocab-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-header {
+    font-weight: 700;
+    color: var(--vocab-text);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 10px;
+  }
+
+  .vocab-chip {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+
+  .v-en {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .v-zh {
+    color: #475569;
+    font-size: 0.85rem;
+  }
+
+  .v-jp {
+    color: var(--vocab-text);
+    font-size: 0.88rem;
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .v-kana {
+    font-size: 0.78rem;
+    color: #64748b;
+  }
+
+  .mini-speak {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    color: #166534;
+    font-weight: 600;
+  }
+  .mini-speak:hover {
+    background: #166534;
+    color: #fff;
+  }
+
+  /* QA Cards */
+  .qa-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-block {
+    padding: 12px 16px;
+    background: #ffffff;
+  }
+
+  .a-block {
+    padding: 12px 16px;
+    background: var(--reply-bg);
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .lang-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .tag-en { background: #fef3c7; color: #92400e; }
+  .tag-zh { background: #f1f5f9; color: #475569; }
+  .tag-jp { background: #dbeafe; color: #1d4ed8; }
+  .tag-reply { background: #ffedd5; color: #9a3412; }
+  .tag-zh-sub { background: #e2e8f0; color: #475569; }
+  .tag-jp-sub { background: #e0f2fe; color: #0369a1; }
+
+  .phrase-text {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.03rem;
+    flex: 1;
+  }
+
+  .reply-en-text {
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.98rem;
+    flex: 1;
+  }
+
+  .zh-text, .zh-sub-text {
+    color: #475569;
+    font-size: 0.94rem;
+    flex: 1;
+  }
+
+  .jp-text, .jp-sub-text {
+    color: var(--jp-color);
+    font-size: 1.02rem;
+    flex: 1;
+    background: var(--jp-bg);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  ruby { ruby-align: center; }
+  rt {
+    font-size: 0.66em;
+    color: #475569;
+    font-weight: normal;
+  }
+
+  /* Toggle Modes */
+  body.hide-furigana rt { display: none; }
+  body.hide-jp .jp-row, body.hide-jp .v-jp { display: none; }
+  body.hide-zh .zh-row, body.hide-zh .v-zh { display: none; }
+
+  /* Speak Buttons */
+  .speak-btn {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 2px 9px;
+    font-size: 0.76rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .speak-en { color: #92400e; border-color: #fcd34d; }
+  .speak-en:hover { background: #d97706; color: #ffffff; }
+  .speak-jp { border-color: #93c5fd; color: #1d4ed8; }
+  .speak-jp:hover { background: #1d4ed8; color: #ffffff; }
+
+  /* Reference Links */
+  .ref-links {
+    padding-left: 20px;
+    font-size: 0.94rem;
+  }
+  .ref-links li {
+    margin-bottom: 6px;
+  }
+  .ref-links a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ref-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; max-height: none; }
+    .main-card { padding: 20px 16px; }
+  }
+
+  @media print {
+    .toolbar, .sidebar, .speak-btn, .mini-speak, .video-embed-box, .ts-btn { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    .main-card { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-title">
+    <span>🍣 日本六大人氣美食試吃英日雙語學習</span>
+    <span class="level-badge-top">日文 JLPT N5–N4 ｜ 英文 CEFR A2</span>
+  </div>
+  <div class="toolbar-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜尋美食 / 單字 / 口感..." oninput="filterContent()">
+    <button class="ctrl-btn test-btn" onclick="speakText('I am super hungry right now!', 'en-US')">🔊 測試英語</button>
+    <button class="ctrl-btn test-btn" onclick="speakText('いま すごく おなかが すいて います！', 'ja-JP', 'いま すごく おなかが すいて います！')">🔊 測試日語</button>
+    <button class="ctrl-btn" id="btnFurigana" onclick="toggleMode('hide-furigana', 'btnFurigana', '顯示假名讀音', '隱藏假名讀音')">隱藏假名讀音</button>
+    <button class="ctrl-btn" id="btnJp" onclick="toggleMode('hide-jp', 'btnJp', '顯示日文對照', '隱藏日文對照')">隱藏日文對照</button>
+    <button class="ctrl-btn" id="btnZh" onclick="toggleMode('hide-zh', 'btnZh', '顯示中文翻譯', '隱藏中文翻譯')">隱藏中文翻譯</button>
+    <span id="voiceStatus" class="voice-badge">🔊 偵測語音中...</span>
+    <button class="ctrl-btn" onclick="window.print()">🖨️ 列印 / PDF</button>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h3>日本美食試吃單元 (8大單元)</h3>
+    <a href="#video-player" style="background:#fffbeb; color:#b45309; font-weight:700;">📺 教學影片播放器</a>
+    <a href="#intro_amidakuji">0. 開場與鬼腳圖抽籤 (Intro &amp; Amidakuji)</a><a href="#miso_soup">1. 味噌湯 (Miso Soup)</a><a href="#taiyaki">2. 鯛魚燒 (Taiyaki)</a><a href="#yakitori">3. 烤雞肉串 (Yakitori)</a><a href="#tonkatsu">4. 日式炸豬排 (Tonkatsu)</a><a href="#takoyaki">5. 章魚燒 (Takoyaki)</a><a href="#nigiri_sushi">6. 握壽司 (Nigiri Sushi)</a><a href="#onomatopoeia_summary">7. 必學口感擬態詞總整理 (Texture Words)</a><a href="#video-source">🎬 原影片資訊與連結</a>
+  </aside>
+
+  <main class="main-card">
+    <div class="hero">
+      <h1>Taste Testing 6 Popular Japanese Foods｜日本六大人氣美食試吃英日雙語學習指南</h1>
+      <div class="hero-tags">
+        <span class="hero-tag ht-jp">🇯🇵 日語程度：JLPT N5–N4（日常飲食會話與口感擬態詞）</span>
+        <span class="hero-tag ht-en">🇺🇸 英語程度：CEFR A2（基礎美食介紹與點餐表達）</span>
+        <span class="hero-tag ht-food">🍱 試吃清單：味噌湯・鯛魚燒・烤雞肉串・炸豬排・章魚燒・握壽司</span>
+      </div>
+      <div class="hero-meta">取材自 Daily Japanese with Naoko 教學影片 · 內建離線英日語音朗讀（純假名無重疊發音）與自我測驗遮罩功能</div>
+    </div>
+
+    <div id="video-player" class="video-embed-box">
+      <div class="video-embed-header">
+        <span class="video-embed-title">📺 教學影片同步觀看區：Taste Testing 6 Popular Japanese Foods</span>
+        <a href="https://www.youtube.com/watch?v=L1ETlgnoN9E" target="_blank" rel="noopener" style="font-size:0.82rem; color:#b45309; font-weight:600; text-decoration:none;">↗ 在 YouTube 分頁開啟</a>
+      </div>
+      <div class="video-responsive">
+        <iframe
+          id="ytPlayerFrame"
+          src="https://www.youtube.com/embed/L1ETlgnoN9E?rel=0"
+          title="Taste Testing 6 Popular Japanese Foods (and Learning Japanese!)"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="chapter-bar">
+        <span class="chapter-label">⏱️ 影片章節快速跳轉：</span>
+        <button class="ts-btn" onclick="jumpToTimestamp(0)">00:00 開場飢餓</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(73)">01:13 六道美食介紹</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(290)">04:50 鬼腳圖抽籤</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(380)">06:20 1. 味噌湯</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(487)">08:07 2. 鯛魚燒</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(635)">10:35 3. 烤雞肉串</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(717)">11:57 4. 日式炸豬排</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(749)">12:29 5. 章魚燒</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(820)">13:40 6. 握壽司</button>
+        <button class="ts-btn" onclick="jumpToTimestamp(966)">16:06 第一名總結</button>
+      </div>
+      <div class="video-note">💡 <strong>播放提示：</strong>本機直接雙擊開啟 HTML 時（<code>file://</code>），部分瀏覽器或 YouTube 嵌入式播放器可能會因網域安全限制顯示錯誤代碼 153；若遇到此情況，建議透過本機伺服器（如 VS Code Live Server / GitHub Pages）開啟，或點擊右上角「↗ 在 YouTube 分頁開啟」。</div>
+    </div>
+
+    
+    <section id="intro_amidakuji" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">0. 開場介紹與鬼腳圖抽籤 (Opening &amp; Amidakuji Lottery) <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(0)">▶ 00:00</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">下午兩點還沒吃午餐的 Naoko 老師肚子餓得咕嚕咕嚕叫！今天她準備了六道日本經典美食，並用日本傳統的抽籤遊戲「鬼腳圖（あみだくじ）」決定試吃順序：1. 味噌湯 → 2. 鯛魚燒 → 3. 烤雞肉串 → 4. 炸豬排 → 5. 章魚燒 → 6. 握壽司。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>時間背景與飢餓表現 (Feeling Starving)：</strong>It is 2:00 PM and Naoko has not eaten anything yet today, so she is starving (お腹がペコペコです).</li><li><strong>鬼腳圖隨機抽籤 (Amidakuji Ghost Leg Lottery)：</strong>In Japan, people often draw vertical lines and random horizontal lines on paper (あみだくじ) to decide a random order.</li><li><strong>試吃順序結果 (Tasting Order)：</strong>1st: Miso Soup → 2nd: Taiyaki → 3rd: Yakitori → 4th: Tonkatsu → 5th: Takoyaki → 6th: Nigiri Sushi.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">starving / super hungry <button class="mini-speak" onclick="speakText('starving / super hungry', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">肚子餓扁了、咕嚕咕嚕叫</div><div class="v-jp">お腹がペコペコ <span class="v-kana">(おなかがペコペコ)</span><button class="mini-speak" onclick="speakText('おなかがペコペコ', 'ja-JP', 'おなかがペコペコ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">amidakuji (ghost leg lottery) <button class="mini-speak" onclick="speakText('amidakuji (ghost leg lottery)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鬼腳圖（日本畫線抽籤法）</div><div class="v-jp">あみだくじ <span class="v-kana">(あみだくじ)</span><button class="mini-speak" onclick="speakText('あみだくじ', 'ja-JP', 'あみだくじ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">random order <button class="mini-speak" onclick="speakText('random order', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">隨機順序</div><div class="v-jp">ランダムな順番 <span class="v-kana">(ランダムなじゅんばん)</span><button class="mini-speak" onclick="speakText('ランダムなじゅんばん', 'ja-JP', 'ランダムなじゅんばん')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">taste / flavor <button class="mini-speak" onclick="speakText('taste / flavor', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">味道、口味</div><div class="v-jp">味 <span class="v-kana">(あじ)</span><button class="mini-speak" onclick="speakText('あじ', 'ja-JP', 'あじ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">impression / thoughts <button class="mini-speak" onclick="speakText('impression / thoughts', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">感想、心得</div><div class="v-jp">感想 <span class="v-kana">(かんそう)</span><button class="mini-speak" onclick="speakText('かんそう', 'ja-JP', 'かんそう')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">Bon appétit / Let&#x27;s eat <button class="mini-speak" onclick="speakText('Bon appétit / Let\'s eat', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">開動了（餐前感謝語）</div><div class="v-jp">いただきます <span class="v-kana">(いただきます)</span><button class="mini-speak" onclick="speakText('いただきます', 'ja-JP', 'いただきます')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片核心句型：表達飢餓與介紹日本料理 (Expressing Hunger &amp; Introducing Foods) [N5]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">I am super hungry right now because I haven&#x27;t eaten anything today.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I am super hungry right now because I haven\'t eaten anything today.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我現在肚子非常餓，因為我今天還沒有吃任何東西。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text"><ruby>今日<rt>きょう</rt></ruby>まだ<ruby>何<rt>なに</rt></ruby>も<ruby>食<rt>た</rt></ruby>べていないので、<ruby>今<rt>いま</rt></ruby>すごくお<ruby>腹<rt>なか</rt></ruby>が<ruby>空<rt>す</rt></ruby>いています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きょう まだ なにも たべて いないので、いま すごく おなかが すいて います。', 'ja-JP', 'きょう まだ なにも たべて いないので、いま すごく おなかが すいて います。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">Today, I will introduce six popular Japanese foods, taste them, and share my thoughts on the flavors!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Today, I will introduce six popular Japanese foods, taste them, and share my thoughts on the flavors!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">今天我要介紹六道受歡迎的日本食物，試吃它們，並分享味道的感想！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text"><ruby>今日<rt>きょう</rt></ruby>は<ruby>日本<rt>にほん</rt></ruby>の<ruby>人気<rt>にんき</rt></ruby>の<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>を6つ<ruby>紹介<rt>しょうかい</rt></ruby>して、<ruby>食<rt>た</rt></ruby>べて<ruby>味<rt>あじ</rt></ruby>の<ruby>感想<rt>かんそう</rt></ruby>を<ruby>言<rt>い</rt></ruby>います！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きょうは にほんの にんきの たべものを むっつ しょうかいして、たべて あじの かんそうを いいます！', 'ja-JP', 'きょうは にほんの にんきの たべものを むっつ しょうかいして、たべて あじの かんそうを いいます！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Have you ever eaten these six Japanese dishes? Which one do you like best?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Have you ever eaten these six Japanese dishes? Which one do you like best?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你們吃過這六道日本料理嗎？最喜歡哪一道呢？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">この6つの<ruby>料理<rt>りょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べたことがありますか？どれが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか？</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('この むっつの りょうりを たべた ことが ありますか？ どれが いちばん すきですか？', 'ja-JP', 'この むっつの りょうりを たべた ことが ありますか？ どれが いちばん すきですか？')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">Let&#x27;s decide the eating order randomly using Amidakuji (the Japanese line-drawing lottery)!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Let\'s decide the eating order randomly using Amidakuji (the Japanese line-drawing lottery)!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我們用日本的「鬼腳圖」畫線抽籤法，隨機決定試吃的順序吧！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">あみだくじを<ruby>使<rt>つか</rt></ruby>って、<ruby>食<rt>た</rt></ruby>べる<ruby>順番<rt>じゅんばん</rt></ruby>をランダムに<ruby>決<rt>き</rt></ruby>めましょう！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('あみだくじを つかって、たべる じゅんばんを ランダムに きめましょう！', 'ja-JP', 'あみだくじを つかって、たべる じゅんばんを ランダムに きめましょう！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="miso_soup" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">1. 味噌湯 (Miso Soup / 味噌汁) — 日本餐桌不可或缺的靈魂 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(380)">▶ 06:20</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5–N4</span>
+      </div>
+      <p class="section-intro">味噌湯是用味噌調味的傳統湯品，常見配料有豆腐、海帶芽、蔥花、菠菜、茄子、蜆仔與油豆腐皮。影片中 Naoko 喝的是媽媽親手煮的味噌湯（加了海帶芽、洋蔥、豆腐和馬鈴薯），她表示每天喝也喝不膩，也是她心中「一輩子只能選一道菜」的唯一首選！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>常見湯料組合 (Common Ingredients)：</strong>Made with miso paste. Common toppings include tofu (豆腐), wakame seaweed (わかめ), green onions (ネギ), spinach (ほうれん草), eggplant (ナス), shijimi clams (しじみ), and fried tofu (油揚げ).</li><li><strong>每日餐桌文化 (Everyday Comfort Food)：</strong>An essential dish in Japanese cuisine (和食に欠かせない料理). Slightly salty (ちょっとしょっぱい) and you never get tired of it (毎日飲んでも飽きない).</li><li><strong>宿醉小知識 (Hangover Tip)：</strong>Drinking shijimi clam miso soup (しじみの味噌汁) the morning after drinking too much alcohol is known to be great for recovery.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">miso soup <button class="mini-speak" onclick="speakText('miso soup', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">味噌湯</div><div class="v-jp">味噌汁 <span class="v-kana">(みそしる)</span><button class="mini-speak" onclick="speakText('みそしる', 'ja-JP', 'みそしる')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">wakame seaweed <button class="mini-speak" onclick="speakText('wakame seaweed', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">海帶芽、裙帶菜</div><div class="v-jp">わかめ <span class="v-kana">(わかめ)</span><button class="mini-speak" onclick="speakText('わかめ', 'ja-JP', 'わかめ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">ingredients / toppings <button class="mini-speak" onclick="speakText('ingredients / toppings', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">配料、湯料</div><div class="v-jp">具 <span class="v-kana">(ぐ)</span><button class="mini-speak" onclick="speakText('ぐ', 'ja-JP', 'ぐ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">shijimi clam <button class="mini-speak" onclick="speakText('shijimi clam', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">蜆仔、大和蜆</div><div class="v-jp">しじみ <span class="v-kana">(しじみ)</span><button class="mini-speak" onclick="speakText('しじみ', 'ja-JP', 'しじみ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">salty <button class="mini-speak" onclick="speakText('salty', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鹹的</div><div class="v-jp">しょっぱい <span class="v-kana">(しょっぱい)</span><button class="mini-speak" onclick="speakText('しょっぱい', 'ja-JP', 'しょっぱい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">never get tired of <button class="mini-speak" onclick="speakText('never get tired of', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">喝不膩、吃不膩</div><div class="v-jp">飽きない <span class="v-kana">(あきない)</span><button class="mini-speak" onclick="speakText('あきない', 'ja-JP', 'あきない')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：品嚐媽媽煮的味噌湯與宿醉小知識 (Tasting Miso Soup) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Miso soup is an essential dish in Japanese food. It has tofu, wakame seaweed, and green onions inside.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Miso soup is an essential dish in Japanese food. It has tofu, wakame seaweed, and green onions inside.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">味噌湯是日本料理中不可或缺的重要湯品，裡面有豆腐、海帶芽和蔥花。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text"><ruby>味噌汁<rt>みそしる</rt></ruby>は<ruby>和食<rt>わしょく</rt></ruby>に<ruby>欠<rt>か</rt></ruby>かせない<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>です。<ruby>中<rt>なか</rt></ruby>に<ruby>豆腐<rt>とうふ</rt></ruby>やわかめ、ネギが<ruby>入<rt>はい</rt></ruby>っています。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('みそしるは わしょくに かかせない たいせつな りょうりです。なかに とうふや わかめ、ネギが はいって います。', 'ja-JP', 'みそしるは わしょくに かかせない たいせつな りょうりです。なかに とうふや わかめ、ネギが はいって います。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">My mom made today&#x27;s miso soup with potatoes and onions. It is a little salty, and I never get tired of drinking it every day!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('My mom made today\'s miso soup with potatoes and onions. It is a little salty, and I never get tired of drinking it every day!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">今天的味噌湯是我媽媽煮的，加了馬鈴薯和洋蔥。味道有點鹹鹹的，每天喝也完全不會膩！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text"><ruby>今日<rt>きょう</rt></ruby>の<ruby>味噌汁<rt>みそしる</rt></ruby>は<ruby>母<rt>はは</rt></ruby>が<ruby>作<rt>つく</rt></ruby>ってくれました。ちょっとしょっぱくて、<ruby>毎日<rt>まいにち</rt></ruby><ruby>飲<rt>の</rt></ruby>んでも<ruby>飽<rt>あ</rt></ruby>きない<ruby>味<rt>あじ</rt></ruby>です！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('きょうの みそしるは ははが つくって くれました。ちょっと しょっぱくて、まいにち のんでも あきない あじです！', 'ja-JP', 'きょうの みそしるは ははが つくって くれました。ちょっと しょっぱくて、まいにち のんでも あきない あじです！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Next time you drink too much alcohol and get drunk, try drinking shijimi clam miso soup the next day!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Next time you drink too much alcohol and get drunk, try drinking shijimi clam miso soup the next day!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">下次如果酒喝太多醉了，隔天試著喝一碗蜆仔味噌湯吧！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text"><ruby>次<rt>つぎ</rt></ruby>にお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みすぎて<ruby>酔<rt>よ</rt></ruby>ったときは、<ruby>次<rt>つぎ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>にしじみの<ruby>味噌汁<rt>みそしる</rt></ruby>を<ruby>飲<rt>の</rt></ruby>んでみてください！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('つぎに おさけを のみすぎて よった ときは、つぎの ひに しじみの みそしるを のんで みて ください！', 'ja-JP', 'つぎに おさけを のみすぎて よった ときは、つぎの ひに しじみの みそしるを のんで みて ください！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">If I could only eat one dish for the rest of my life, I would definitely choose miso soup because it is healthy and comforting.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('If I could only eat one dish for the rest of my life, I would definitely choose miso soup because it is healthy and comforting.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">如果這輩子只能選一道料理來吃，我一定會選味噌湯，因為它既健康又讓人安心。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">これからずっと1つの<ruby>料理<rt>りょうり</rt></ruby>しか<ruby>食<rt>た</rt></ruby>べられないとしたら、<ruby>体<rt>からだ</rt></ruby>にいいので<ruby>味噌汁<rt>みそしる</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('これから ずっと ひとつの りょうりしか たべられないと したら、からだに いいので みそしるを えらびます。', 'ja-JP', 'これから ずっと ひとつの りょうりしか たべられないと したら、からだに いいので みそしるを えらびます。')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="taiyaki" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">2. 鯛魚燒 (Taiyaki / たい焼き) — 懷舊甜點與吃法心理測驗 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(487)">▶ 08:07</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5–N4</span>
+      </div>
+      <p class="section-intro">鯛魚燒是魚形狀的傳統日式甜點，外皮由麵粉、水和砂糖製成，最經典的內餡是甜紅豆泥（あんこ），也有卡士達、巧克力、抹茶，甚至鹹的大阪燒口味！日本還流傳著「從魚頭吃還是從魚尾吃」能測出個人性格的有趣心理測驗。</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>外皮與多種內餡 (Batter &amp; Fillings)：</strong>A fish-shaped sweet snack made from flour (小麦粉), water, and sugar. Classic filling is sweet red bean paste (あんこ), plus custard, chocolate, matcha, or savory okonomiyaki flavor.</li><li><strong>懷舊的味道 (Nostalgic Taste)：</strong>Taiyaki brings back childhood memories, so Japanese people often describe it as &#x27;natsukashii&#x27; (懐かしい — nostalgic).</li><li><strong>從頭吃還是從尾巴吃？ (Head vs. Tail Personality Test)：</strong>People love debating whether to eat from the head (頭から — lots of filling) or the tail (尻尾から — crispy batter) as a fun personality quiz (心理テスト).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">fish-shaped snack <button class="mini-speak" onclick="speakText('fish-shaped snack', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">魚形狀的點心</div><div class="v-jp">魚の形をしたおやつ <span class="v-kana">(さかなのかたちをしたおやつ)</span><button class="mini-speak" onclick="speakText('さかなのかたちをしたおやつ', 'ja-JP', 'さかなのかたちをしたおやつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sweet red bean paste <button class="mini-speak" onclick="speakText('sweet red bean paste', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">甜紅豆泥餡</div><div class="v-jp">あんこ <span class="v-kana">(あんこ)</span><button class="mini-speak" onclick="speakText('あんこ', 'ja-JP', 'あんこ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">nostalgic / brings back memories <button class="mini-speak" onclick="speakText('nostalgic / brings back memories', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">令人懷念的、懷舊的</div><div class="v-jp">懐かしい <span class="v-kana">(なつかしい)</span><button class="mini-speak" onclick="speakText('なつかしい', 'ja-JP', 'なつかしい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">head / tail <button class="mini-speak" onclick="speakText('head / tail', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">頭／尾巴</div><div class="v-jp">頭・尻尾 <span class="v-kana">(あたま・しっぽ)</span><button class="mini-speak" onclick="speakText('あたま・しっぽ', 'ja-JP', 'あたま・しっぽ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">personality test <button class="mini-speak" onclick="speakText('personality test', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">心理測驗</div><div class="v-jp">心理テスト <span class="v-kana">(しんりテスト)</span><button class="mini-speak" onclick="speakText('しんりテスト', 'ja-JP', 'しんりテスト')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">matcha flavor <button class="mini-speak" onclick="speakText('matcha flavor', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">抹茶口味</div><div class="v-jp">抹茶味 <span class="v-kana">(まっちゃあじ)</span><button class="mini-speak" onclick="speakText('まっちゃあじ', 'ja-JP', 'まっちゃあじ')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：鯛魚燒口味與「從頭吃還是從尾巴吃」 (Flavors &amp; Head-or-Tail Quiz) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Taiyaki is a sweet fish-shaped snack filled with sweet red bean paste. It has such a nostalgic taste!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Taiyaki is a sweet fish-shaped snack filled with sweet red bean paste. It has such a nostalgic taste!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">鯛魚燒是魚形狀的甜點，裡面包著甜紅豆泥，是很令人懷念的味道！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">たい<ruby>焼<rt>や</rt></ruby>きは<ruby>魚<rt>さかな</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>をした<ruby>甘<rt>あま</rt></ruby>いおやつで、<ruby>中<rt>なか</rt></ruby>にあんこが<ruby>入<rt>はい</rt></ruby>っています。<ruby>懐<rt>なつ</rt></ruby>かしい<ruby>味<rt>あじ</rt></ruby>です！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('たいやきは さかなの かたちを した あまい おやつで、なかに あんこが はいって います。なつかしい あじです！', 'ja-JP', 'たいやきは さかなの かたちを した あまい おやつで、なかに あんこが はいって います。なつかしい あじです！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">Besides sweet red bean and matcha, there is even savory okonomiyaki-flavored taiyaki!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Besides sweet red bean and matcha, there is even savory okonomiyaki-flavored taiyaki!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">除了甜紅豆泥和抹茶之外，甚至還有鹹的大阪燒口味鯛魚燒喔！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text"><ruby>甘<rt>あま</rt></ruby>いあんこや<ruby>抹茶味<rt>まっちゃあじ</rt></ruby>のほかに、しょっぱいお<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きのたい<ruby>焼<rt>や</rt></ruby>きもあるんですよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('あまい あんこや まっちゃあじの ほかに、しょっぱい おこのみやきの たいやきも あるんですよ！', 'ja-JP', 'あまい あんこや まっちゃあじの ほかに、しょっぱい おこのみやきの たいやきも あるんですよ！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Do you eat taiyaki from the head or from the tail? In Japan, people say it shows your personality!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Do you eat taiyaki from the head or from the tail? In Japan, people say it shows your personality!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">你吃鯛魚燒是從頭開始吃，還是從尾巴開始吃呢？在日本聽說這能看出你的個性喔！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">たい<ruby>焼<rt>や</rt></ruby>きは<ruby>頭<rt>あたま</rt></ruby>から<ruby>食<rt>た</rt></ruby>べますか、<ruby>尻尾<rt>しっぽ</rt></ruby>から<ruby>食<rt>た</rt></ruby>べますか？<ruby>性格<rt>せいかく</rt></ruby>がわかるらしいですよ！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('たいやきは あたまから たべますか、しっぽから たべますか？ せいかくが わかる らしいですよ！', 'ja-JP', 'たいやきは あたまから たべますか、しっぽから たべますか？ せいかくが わかる らしいですよ！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">I ate the red bean one from the head because there is lots of filling there, and I ate the matcha one from the tail!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I ate the red bean one from the head because there is lots of filling there, and I ate the matcha one from the tail!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">紅豆口味的我從頭開始吃，因為那裡餡料很多；抹茶口味的我則從尾巴開始吃！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">あんこは<ruby>頭<rt>あたま</rt></ruby>から<ruby>食<rt>た</rt></ruby>べて、<ruby>抹茶味<rt>まっちゃあじ</rt></ruby>は<ruby>尻尾<rt>しっぽ</rt></ruby>から<ruby>食<rt>た</rt></ruby>べました！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('あんこは あたまから たべて、まっちゃあじは しっぽから たべました！', 'ja-JP', 'あんこは あたまから たべて、まっちゃあじは しっぽから たべました！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="yakitori" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">3. 烤雞肉串 (Yakitori / 焼き鳥) — 居酒屋下酒菜王者 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(635)">▶ 10:35</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">烤雞肉串是將雞肉串在竹籤上碳烤，搭配甜鹹「醬汁（タレ）」或「鹽味（塩）」品嚐的經典居酒屋料理。影片中 Naoko 介紹了雞肉丸串（つくね）與大蔥雞腿串（ねぎま），並分享它不僅超適合配啤酒，配白飯也超級美味！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>兩種經典調味 (Tare Sauce vs. Salt)：</strong>Chicken skewered on bamboo sticks (串に刺して焼く), seasoned with sweet-savory soy glaze (タレ) or simple salt (塩).</li><li><strong>人氣串燒部位 (Popular Skewers)：</strong>Tsukune (つくね — minced chicken meatballs) and Negima (ねぎま — chicken thigh meat alternated with green onions).</li><li><strong>居酒屋必點美食 (Izakaya Staple)：</strong>A classic menu item at Japanese pubs (居酒屋) that pairs wonderfully with beer, sake, and steamed white rice.</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">chicken skewer / yakitori <button class="mini-speak" onclick="speakText('chicken skewer / yakitori', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">烤雞肉串</div><div class="v-jp">焼き鳥 <span class="v-kana">(やきとり)</span><button class="mini-speak" onclick="speakText('やきとり', 'ja-JP', 'やきとり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">skewer (on a stick) <button class="mini-speak" onclick="speakText('skewer (on a stick)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">串在竹籤上</div><div class="v-jp">串に刺す <span class="v-kana">(くしにさす)</span><button class="mini-speak" onclick="speakText('くしにさす', 'ja-JP', 'くしにさす')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sweet-savory sauce / salt <button class="mini-speak" onclick="speakText('sweet-savory sauce / salt', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">醬汁口味／鹽味</div><div class="v-jp">タレ・塩 <span class="v-kana">(タレ・しお)</span><button class="mini-speak" onclick="speakText('タレ・しお', 'ja-JP', 'タレ・しお')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">chicken meatball skewer <button class="mini-speak" onclick="speakText('chicken meatball skewer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">雞肉丸串</div><div class="v-jp">つくね <span class="v-kana">(つくね)</span><button class="mini-speak" onclick="speakText('つくね', 'ja-JP', 'つくね')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">chicken &amp; green onion skewer <button class="mini-speak" onclick="speakText('chicken &amp; green onion skewer', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">大蔥雞腿串</div><div class="v-jp">ねぎま <span class="v-kana">(ねぎま)</span><button class="mini-speak" onclick="speakText('ねぎま', 'ja-JP', 'ねぎま')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">goes well with (drinks/rice) <button class="mini-speak" onclick="speakText('goes well with (drinks/rice)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">很配、很搭（酒或飯）</div><div class="v-jp">よく合う <span class="v-kana">(よくあう)</span><button class="mini-speak" onclick="speakText('よくあう', 'ja-JP', 'よくあう')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：居酒屋點烤雞肉串與口味介紹 (Ordering Yakitori at an Izakaya) [N5]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Yakitori is chicken grilled on a skewer with sweet-savory sauce or salt. It is very popular at izakaya pubs!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Yakitori is chicken grilled on a skewer with sweet-savory sauce or salt. It is very popular at izakaya pubs!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">烤雞肉串是把雞肉串在竹籤上烤，淋上醬汁或撒鹽來吃，在居酒屋非常受歡迎！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text"><ruby>焼<rt>や</rt></ruby>き<ruby>鳥<rt>とり</rt></ruby>は<ruby>鶏肉<rt>とりにく</rt></ruby>を<ruby>串<rt>くし</rt></ruby>に<ruby>刺<rt>さ</rt></ruby>して<ruby>焼<rt>や</rt></ruby>いて、タレや<ruby>塩<rt>しお</rt></ruby>をかけて<ruby>食<rt>た</rt></ruby>べます。<ruby>居酒屋<rt>いざかや</rt></ruby>で<ruby>人気<rt>にんき</rt></ruby>のメニューです！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('やきとりは とりにくを くしに さして やいて、タレや しおを かけて たべます。いざかやで にんきの メニューです！', 'ja-JP', 'やきとりは とりにくを くしに さして やいて、タレや しおを かけて たべます。いざかやで にんきの メニューです！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">This is &#x27;tsukune&#x27; (chicken meatball), and this one is &#x27;negima&#x27; (chicken thigh and green onion). Both go great with beer and rice!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('This is \'tsukune\' (chicken meatball), and this one is \'negima\' (chicken thigh and green onion). Both go great with beer and rice!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這串是雞肉丸（つくね），這串是大蔥雞腿肉（ねぎま），兩種都跟啤酒和白飯非常搭！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">これは「つくね」で、こっちは「ねぎま」です。お<ruby>酒<rt>さけ</rt></ruby>にもご<ruby>飯<rt>はん</rt></ruby>にもすごくよく<ruby>合<rt>あ</rt></ruby>います！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('これは つくねで、こっちは ねぎまです。おさけにも ごはんにも すごく よく あいます！', 'ja-JP', 'これは つくねで、こっちは ねぎまです。おさけにも ごはんにも すごく よく あいます！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="tonkatsu" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">4. 日式炸豬排 (Tonkatsu / とんかつ) — 外酥內嫩的黃金美味 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(717)">▶ 11:57</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5</span>
+      </div>
+      <p class="section-intro">日式炸豬排是將厚切豬肉沾上麵粉、蛋液與麵包粉油炸而成的料理。咬下去外皮「酥脆（サクサク）」、裡面「多汁（ジューシー）」，通常會淋上濃郁豬排醬、搭配高麗菜絲與白飯享用；Naoko 也喜歡用剩餘的炸豬排加蛋做成美味的「勝丼（豬排蓋飯）」！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>黃金三步驟與口感 (Breading &amp; Texture)：</strong>Pork coated in flour (小麦粉), egg (卵), and panko breadcrumbs (パン粉), then deep-fried until crispy outside (サクサク) and juicy inside (ジューシー).</li><li><strong>經典吃法 (Classic Serving)：</strong>Served with rich tonkatsu sauce, steamed white rice, and finely shredded cabbage (キャベツの千切り).</li><li><strong>人氣變化吃法：勝丼 (Katsudon Rice Bowl)：</strong>Simmering tonkatsu with beaten egg and sweet-savory broth over rice makes Katsudon (カツ丼).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">deep-fried pork cutlet <button class="mini-speak" onclick="speakText('deep-fried pork cutlet', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">日式炸豬排</div><div class="v-jp">とんかつ <span class="v-kana">(とんかつ)</span><button class="mini-speak" onclick="speakText('とんかつ', 'ja-JP', 'とんかつ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">panko breadcrumbs <button class="mini-speak" onclick="speakText('panko breadcrumbs', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">麵包粉</div><div class="v-jp">パン粉 <span class="v-kana">(パンこ)</span><button class="mini-speak" onclick="speakText('パンこ', 'ja-JP', 'パンこ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">crispy / crunchy <button class="mini-speak" onclick="speakText('crispy / crunchy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">酥脆的（口感擬態詞）</div><div class="v-jp">サクサク <span class="v-kana">(サクサク)</span><button class="mini-speak" onclick="speakText('サクサク', 'ja-JP', 'サクサク')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">juicy <button class="mini-speak" onclick="speakText('juicy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">多汁的</div><div class="v-jp">ジューシー <span class="v-kana">(ジューシー)</span><button class="mini-speak" onclick="speakText('ジューシー', 'ja-JP', 'ジューシー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">shredded cabbage <button class="mini-speak" onclick="speakText('shredded cabbage', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">高麗菜絲</div><div class="v-jp">キャベツの千切り <span class="v-kana">(キャベツのせんぎり)</span><button class="mini-speak" onclick="speakText('キャベツのせんぎり', 'ja-JP', 'キャベツのせんぎり')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">pork cutlet rice bowl <button class="mini-speak" onclick="speakText('pork cutlet rice bowl', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">勝丼（豬排蓋飯）</div><div class="v-jp">カツ丼 <span class="v-kana">(カツどん)</span><button class="mini-speak" onclick="speakText('カツどん', 'ja-JP', 'カツどん')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：形容炸豬排口感與做成勝丼 (Describing Crispy Texture &amp; Katsudon) [N5]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">The outside of this tonkatsu is super crispy, and the inside is very juicy! It is great with sauce and shredded cabbage.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('The outside of this tonkatsu is super crispy, and the inside is very juicy! It is great with sauce and shredded cabbage.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">這塊炸豬排的外皮超級酥脆，裡面又非常多汁！淋上醬汁搭配高麗菜絲一起吃很美味。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text"><ruby>衣<rt>ころも</rt></ruby>がサクサクで、<ruby>中<rt>なか</rt></ruby>はジューシーで<ruby>美味<rt>おい</rt></ruby>しいです！ソースをかけてキャベツの<ruby>千切<rt>せんぎ</rt></ruby>りと<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ころもが サクサクで、なかは ジューシーで おいしいです！ ソースを かけて キャベツの せんぎりと いっしょに たべます。', 'ja-JP', 'ころもが サクサクで、なかは ジューシーで おいしいです！ ソースを かけて キャベツの せんぎりと いっしょに たべます。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">I also love cooking tonkatsu with egg to make &#x27;Katsudon&#x27; (pork cutlet rice bowl) at home!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I also love cooking tonkatsu with egg to make \'Katsudon\' (pork cutlet rice bowl) at home!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">我也很喜歡在家用炸豬排加蛋料理，做成「勝丼（豬排蓋飯）」來吃！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text"><ruby>私<rt>わたし</rt></ruby>は<ruby>卵<rt>たまご</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってちょっと<ruby>料理<rt>りょうり</rt></ruby>をして、よくカツ<ruby>丼<rt>どん</rt></ruby>にして<ruby>食<rt>た</rt></ruby>べます！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('わたしは たまごを つかって ちょっと りょうりを して、よく カツどんに して たべます！', 'ja-JP', 'わたしは たまごを つかって ちょっと りょうりを して、よく カツどんに して たべます！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="takoyaki" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">5. 章魚燒 (Takoyaki / たこ焼き) — 外脆內軟的祭典人氣小吃 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(749)">▶ 12:29</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5–N4</span>
+      </div>
+      <p class="section-intro">章魚燒是內餡包著彈牙章魚塊的圓球狀小吃，表面淋上章魚燒醬、美乃滋、柴魚片與海苔粉，是日本祭典屋台最常見的美食。Naoko 這次買的是連鎖名店「銀章魚（Gindaco）」，外皮「香脆（カリカリ）」、內餡「滑嫩爆漿（トロトロ）」，連圓滾滾的外型都讓她直呼好可愛！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>經典配料與祭典印象 (Toppings &amp; Festival Stalls)：</strong>Ball-shaped snack with octopus (タコ) inside, topped with sauce, mayonnaise, bonito flakes (鰹節), and green laver (青のり). Very common at festival stalls (お祭りの屋台).</li><li><strong>雙重口感擬態詞 (Crispy &amp; Creamy Texture)：</strong>Gindaco-style takoyaki is crispy on the outside (周りがカリカリ) and creamy/gooey on the inside (中がトロトロ).</li><li><strong>圓滾滾的可愛外型 (Cute Round Appearance)：</strong>Its round shape (丸い形) gives it a cute appearance (見た目が可愛い), and making it at home is fun too!</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">octopus balls / takoyaki <button class="mini-speak" onclick="speakText('octopus balls / takoyaki', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">章魚燒</div><div class="v-jp">たこ焼き <span class="v-kana">(たこやき)</span><button class="mini-speak" onclick="speakText('たこやき', 'ja-JP', 'たこやき')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">bonito flakes <button class="mini-speak" onclick="speakText('bonito flakes', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">柴魚片</div><div class="v-jp">鰹節 <span class="v-kana">(かつおぶし)</span><button class="mini-speak" onclick="speakText('かつおぶし', 'ja-JP', 'かつおぶし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">festival food stall <button class="mini-speak" onclick="speakText('festival food stall', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">祭典攤販、屋台</div><div class="v-jp">お祭りの屋台 <span class="v-kana">(おまつりのやたい)</span><button class="mini-speak" onclick="speakText('おまつりのやたい', 'ja-JP', 'おまつりのやたい')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">crispy / crunchy (outside) <button class="mini-speak" onclick="speakText('crispy / crunchy (outside)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">香脆的（外皮口感）</div><div class="v-jp">カリカリ <span class="v-kana">(カリカリ)</span><button class="mini-speak" onclick="speakText('カリカリ', 'ja-JP', 'カリカリ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">creamy / gooey / melting <button class="mini-speak" onclick="speakText('creamy / gooey / melting', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">滑嫩濃稠的（內餡口感）</div><div class="v-jp">トロトロ <span class="v-kana">(トロトロ)</span><button class="mini-speak" onclick="speakText('トロトロ', 'ja-JP', 'トロトロ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">appearance / look <button class="mini-speak" onclick="speakText('appearance / look', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">外觀、看起來的樣子</div><div class="v-jp">見た目 <span class="v-kana">(みため)</span><button class="mini-speak" onclick="speakText('みため', 'ja-JP', 'みため')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：形容章魚燒「外脆內軟」與可愛外型 (Texture &amp; Cute Shape) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">Takoyaki has octopus inside, with sauce, mayonnaise, and bonito flakes on top. We often see it at Japanese festival stalls!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Takoyaki has octopus inside, with sauce, mayonnaise, and bonito flakes on top. We often see it at Japanese festival stalls!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">章魚燒裡面包著章魚，上面淋醬汁、美乃滋和柴魚片，在日本祭典的攤販很常看到！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">たこ<ruby>焼<rt>や</rt></ruby>きは<ruby>中<rt>なか</rt></ruby>にタコが<ruby>入<rt>はい</rt></ruby>っていて、<ruby>上<rt>うえ</rt></ruby>にソースやマヨネーズ、<ruby>鰹節<rt>かつおぶし</rt></ruby>をかけて<ruby>食<rt>た</rt></ruby>べます。お<ruby>祭<rt>まつ</rt></ruby>りの<ruby>屋台<rt>やたい</rt></ruby>でよく<ruby>見<rt>み</rt></ruby>ますね。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('たこやきは なかに タコが はいって いて、うえに ソースや マヨネーズ、かつおぶしを かけて たべます。おまつりの やたいで よく みますね。', 'ja-JP', 'たこやきは なかに タコが はいって いて、うえに ソースや マヨネーズ、かつおぶしを かけて たべます。おまつりの やたいで よく みますね。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">This takoyaki is crispy on the outside and creamy inside! Also, its round shape makes it look so cute, doesn&#x27;t it?</span>
+                  <button class="speak-btn speak-en" onclick="speakText('This takoyaki is crispy on the outside and creamy inside! Also, its round shape makes it look so cute, doesn\'t it?', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">這家章魚燒外面脆脆的、裡面滑嫩濃稠！而且圓圓的形狀讓它看起來好可愛，對吧？</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text"><ruby>周<rt>まわ</rt></ruby>りがカリカリで、<ruby>中<rt>なか</rt></ruby>はトロトロで<ruby>美味<rt>おい</rt></ruby>しいです！<ruby>丸<rt>まる</rt></ruby>い<ruby>形<rt>かたち</rt></ruby>なので<ruby>見<rt>み</rt></ruby>た<ruby>目<rt>め</rt></ruby>も<ruby>可愛<rt>かわい</rt></ruby>いですよね！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('まわりが カリカリで、なかは トロトロで おいしいです！ まるい かたち なので みためも かわいいですよね！', 'ja-JP', 'まわりが カリカリで、なかは トロトロで おいしいです！ まるい かたち なので みためも かわいいですよね！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="nigiri_sushi" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">6. 握壽司 (Nigiri Sushi / 握り寿司) — 從不敢吃到最愛鮭魚卵 <button class="ts-btn" style="margin-left:6px; vertical-align:middle;" onclick="jumpToTimestamp(820)">▶ 13:40</button></h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N5–N4</span>
+      </div>
+      <p class="section-intro">壓軸登場的是日本最具代表性的「握壽司」！在醋飯上方放上新鮮生魚片或玉子燒，沾一點醬油品嚐。Naoko 老師分享了一個小秘密：她其實到 20 歲左右都不敢吃生魚片和壽司，直到 21、22 歲才克服並徹底愛上，而她最喜歡的壽司料就是「鮭魚卵（いくら）」！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>什麼是握壽司？ (What is Nigiri Sushi?)：</strong>Sushi made by placing fresh raw fish (生魚) or sweet egg omelet (卵) on top of hand-pressed vinegared rice, dipped lightly in soy sauce (醤油につける).</li><li><strong>從不敢吃到愛上 (Overcoming Dislike of Raw Fish)：</strong>Naoko couldn&#x27;t eat raw fish or sashimi until around age 20 (20歳ぐらいまで食べられなかった), but now she checks the sushi corner every time she visits the supermarket!</li><li><strong>人氣壽司配料 (Favorite Sushi Toppings / ネタ)：</strong>Popular sushi toppings (ネタ) include tuna (マグロ), shrimp (エビ), egg (卵), and Naoko&#x27;s #1 favorite: salmon roe (いくら).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">hand-pressed sushi <button class="mini-speak" onclick="speakText('hand-pressed sushi', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">握壽司</div><div class="v-jp">握り寿司 <span class="v-kana">(にぎりずし)</span><button class="mini-speak" onclick="speakText('にぎりずし', 'ja-JP', 'にぎりずし')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">raw fish <button class="mini-speak" onclick="speakText('raw fish', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">生魚</div><div class="v-jp">生魚 <span class="v-kana">(なまざかな)</span><button class="mini-speak" onclick="speakText('なまざかな', 'ja-JP', 'なまざかな')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">soy sauce <button class="mini-speak" onclick="speakText('soy sauce', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">醬油</div><div class="v-jp">醤油 <span class="v-kana">(しょうゆ)</span><button class="mini-speak" onclick="speakText('しょうゆ', 'ja-JP', 'しょうゆ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">sushi topping <button class="mini-speak" onclick="speakText('sushi topping', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">壽司料、壽司食材</div><div class="v-jp">ネタ <span class="v-kana">(ネタ)</span><button class="mini-speak" onclick="speakText('ネタ', 'ja-JP', 'ネタ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">tuna <button class="mini-speak" onclick="speakText('tuna', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鮪魚</div><div class="v-jp">マグロ <span class="v-kana">(マグロ)</span><button class="mini-speak" onclick="speakText('マグロ', 'ja-JP', 'マグロ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">salmon roe (ikura) <button class="mini-speak" onclick="speakText('salmon roe (ikura)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鮭魚卵</div><div class="v-jp">いくら <span class="v-kana">(いくら)</span><button class="mini-speak" onclick="speakText('いくら', 'ja-JP', 'いくら')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">影片精選會話：握壽司吃法與詢問最愛的壽司料 (Eating Sushi &amp; Favorite Toppings) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">I couldn&#x27;t eat raw fish or sushi until I was about 20 years old, but now I love it! We dip nigiri sushi in soy sauce to eat it.</span>
+                  <button class="speak-btn speak-en" onclick="speakText('I couldn\'t eat raw fish or sushi until I was about 20 years old, but now I love it! We dip nigiri sushi in soy sauce to eat it.', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">我直到大約 20 歲都不敢吃生魚片和壽司，但現在超喜歡！吃握壽司時要沾一點醬油。</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">20<ruby>歳<rt>さい</rt></ruby>ぐらいまで<ruby>生魚<rt>なまざかな</rt></ruby>やお<ruby>寿司<rt>すし</rt></ruby>が<ruby>食<rt>た</rt></ruby>べられませんでしたが、<ruby>今<rt>いま</rt></ruby>は<ruby>大好<rt>だいす</rt></ruby>きです！<ruby>醤油<rt>しょうゆ</rt></ruby>につけて<ruby>食<rt>た</rt></ruby>べます。</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('はたち ぐらいまで なまざかなや おすしが たべられませんでしたが、いまは だいすきです！ しょうゆに つけて たべます。', 'ja-JP', 'はたち ぐらいまで なまざかなや おすしが たべられませんでしたが、いまは だいすきです！ しょうゆに つけて たべます。')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">Which sushi topping do you like best: tuna, shrimp, or egg? My #1 favorite sushi topping is salmon roe (ikura)!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Which sushi topping do you like best: tuna, shrimp, or egg? My #1 favorite sushi topping is salmon roe (ikura)!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">你們最喜歡哪一種壽司料呢？鮪魚、蝦子，還是玉子燒？我最喜歡的壽司料是鮭魚卵！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">どのネタが<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きですか？マグロ、エビ、<ruby>卵<rt>たまご</rt></ruby>？<ruby>私<rt>わたし</rt></ruby>が<ruby>一番<rt>いちばん</rt></ruby><ruby>好<rt>す</rt></ruby>きなネタはいくらです！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('どの ネタが いちばん すきですか？ マグロ、エビ、たまご？ わたしが いちばん すきな ネタは いくらです！', 'ja-JP', 'どの ネタが いちばん すきですか？ マグロ、エビ、たまご？ わたしが いちばん すきな ネタは いくらです！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+    <section id="onomatopoeia_summary" class="topic-section">
+      <div class="sec-head-wrap">
+        <h2 class="section-title">7. 影片必學：日文美食口感擬態詞總整理 (Japanese Food Texture Words)</h2>
+        <span class="level-pill">EN: A2 | JP: JLPT N4</span>
+      </div>
+      <p class="section-intro">日本人形容食物美味時，除了說「美味しい（好吃）」，最常使用生動的「擬態詞（オノマトペ）」來表達口感。以下整理本支影片出現的所有高頻美食口感詞彙，學會後去日本餐廳或逛夜市就能精準表達！</p>
+      
+    <div class="guide-box">
+      <div class="guide-header">🍱 影片知識與文化重點 (Video Notes &amp; Cultural Tips)</div>
+      <ul class="guide-list"><li><strong>サクサク (Crispy / Flaky)：</strong>Used for light, airy crispiness like Tonkatsu breading (とんかつの衣) or tempura.</li><li><strong>カリカリ (Crunchy / Crispy Exterior)：</strong>Used for a harder, golden-brown crispiness like the outside of Gindaco Takoyaki (たこ焼きの周り).</li><li><strong>トロトロ (Gooey / Creamy / Melting)：</strong>Used for creamy, melty interiors like Takoyaki batter inside (たこ焼きの中) or melted cheese.</li><li><strong>ジューシー (Juicy) &amp; ペコペコ (Starving)：</strong>Juicy describes meat juices (とんかつの中), while Pekopeko describes an empty, rumbling stomach (お腹がペコペコ).</li></ul>
+    </div>
+    
+      <div class="vocab-section"><div class="vocab-header">📌 本單元核心單字卡 (A2 英文 × N5–N4 日文)</div><div class="vocab-grid"><div class="vocab-chip"><div class="v-en">crispy (fried coating) <button class="mini-speak" onclick="speakText('crispy (fried coating)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">酥脆的（炸衣、餅乾）</div><div class="v-jp">サクサク <span class="v-kana">(サクサク)</span><button class="mini-speak" onclick="speakText('サクサク', 'ja-JP', 'サクサク')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">crunchy / crisp outside <button class="mini-speak" onclick="speakText('crunchy / crisp outside', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">香脆的（煎烤外皮）</div><div class="v-jp">カリカリ <span class="v-kana">(カリカリ)</span><button class="mini-speak" onclick="speakText('カリカリ', 'ja-JP', 'カリカリ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">creamy / gooey inside <button class="mini-speak" onclick="speakText('creamy / gooey inside', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">滑嫩濃稠的（半熟內餡）</div><div class="v-jp">トロトロ <span class="v-kana">(トロトロ)</span><button class="mini-speak" onclick="speakText('トロトロ', 'ja-JP', 'トロトロ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">juicy <button class="mini-speak" onclick="speakText('juicy', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">多汁的（肉汁豐富）</div><div class="v-jp">ジューシー <span class="v-kana">(ジューシー)</span><button class="mini-speak" onclick="speakText('ジューシー', 'ja-JP', 'ジューシー')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">starving (empty stomach) <button class="mini-speak" onclick="speakText('starving (empty stomach)', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">肚子餓扁了</div><div class="v-jp">ペコペコ <span class="v-kana">(ペコペコ)</span><button class="mini-speak" onclick="speakText('ペコペコ', 'ja-JP', 'ペコペコ')" title="聽日文發音">🔊 JP</button></div></div><div class="vocab-chip"><div class="v-en">salty <button class="mini-speak" onclick="speakText('salty', 'en-US')" title="聽英文發音">🔊 EN</button></div><div class="v-zh">鹹的</div><div class="v-jp">しょっぱい <span class="v-kana">(しょっぱい)</span><button class="mini-speak" onclick="speakText('しょっぱい', 'ja-JP', 'しょっぱい')" title="聽日文發音">🔊 JP</button></div></div></div></div>
+      <h3 class="sub-title">實用練習：用口感擬態詞稱讚日本美食 (Praising Food with Texture Words) [N5–N4]</h3>
+            <div class="qa-card">
+              <div class="q-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-en">EN (A2)</span>
+                  <span class="phrase-text">The tonkatsu is crispy (sakusaku) and juicy, and the takoyaki is crunchy (karikari) outside and creamy (torotoro) inside!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('The tonkatsu is crispy (sakusaku) and juicy, and the takoyaki is crunchy (karikari) outside and creamy (torotoro) inside!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh">中文</span>
+                  <span class="zh-text">炸豬排外皮酥脆又多汁，章魚燒則是外皮香脆、裡面滑嫩濃稠！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp">JP (N5-N4)</span>
+                  <span class="jp-text">とんかつはサクサクでジューシーだし、たこ<ruby>焼<rt>や</rt></ruby>きは<ruby>周<rt>まわ</rt></ruby>りがカリカリで<ruby>中<rt>なか</rt></ruby>がトロトロです！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('とんかつは サクサクで ジューシーだし、たこやきは まわりが カリカリで なかが トロトロです！', 'ja-JP', 'とんかつは サクサクで ジューシーだし、たこやきは まわりが カリカリで なかが トロトロです！')">🔊 日語</button>
+                </div>
+              </div>
+
+              <div class="a-block">
+                <div class="lang-row en-row">
+                  <span class="tag tag-reply">EN 延伸</span>
+                  <span class="reply-en-text">Thank you for the meal! Everything was delicious. Thank you for watching until the end!</span>
+                  <button class="speak-btn speak-en" onclick="speakText('Thank you for the meal! Everything was delicious. Thank you for watching until the end!', 'en-US')">🔊 英語</button>
+                </div>
+                <div class="lang-row zh-row">
+                  <span class="tag tag-zh-sub">中譯</span>
+                  <span class="zh-sub-text">多謝款待！每一道都好好吃。謝謝大家今天看到最後喔！</span>
+                </div>
+                <div class="lang-row jp-row" data-type="jp">
+                  <span class="tag tag-jp-sub">JP 延伸</span>
+                  <span class="jp-sub-text">ごちそうさまでした！どれも<ruby>美味<rt>おい</rt></ruby>しかったです。<ruby>最後<rt>さいご</rt></ruby>まで<ruby>見<rt>み</rt></ruby>てくれてありがとうございました！</span>
+                  <button class="speak-btn speak-jp" onclick="speakText('ごちそうさまでした！ どれも おいしかったです。さいごまで みて くれて ありがとうございました！', 'ja-JP', 'ごちそうさまでした！ どれも おいしかったです。さいごまで みて くれて ありがとうございました！')">🔊 日語</button>
+                </div>
+              </div>
+            </div>
+            
+    </section>
+    
+<section id="video-source" class="topic-section">
+  <div class="sec-head-wrap">
+    <h2 class="section-title">🎬 原始 YouTube 教學影片資訊</h2>
+    <span class="level-pill">Comprehensible Input</span>
+  </div>
+  <p class="section-intro">本雙語互動網頁改編自日語教學頻道 <strong>Daily Japanese with Naoko</strong> 的經典聽解影片，建議先使用本頁熟悉單字、口感擬態詞與英日雙語發音後，再搭配原影片進行聽力挑戰！</p>
+  <ul class="ref-links">
+    <li><strong>影片標題：</strong>Taste Testing 6 Popular Japanese Foods (and Learning Japanese!)</li>
+    <li><strong>頻道名稱：</strong>Daily Japanese with Naoko（發佈日期：2025-05-31｜片長：17分22秒）</li>
+    <li><strong>原始影片連結：</strong><a href="https://www.youtube.com/watch?v=L1ETlgnoN9E" target="_blank" rel="noopener">https://www.youtube.com/watch?v=L1ETlgnoN9E</a></li>
+  </ul>
+</section>
+
+  </main>
+</div>
+
+<script>
+  let cachedVoices = [];
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    cachedVoices = window.speechSynthesis.getVoices();
+    const statusEl = document.getElementById("voiceStatus");
+    if (statusEl && cachedVoices.length > 0) {
+      const hasJa = cachedVoices.some(v => v.lang && v.lang.toLowerCase().startsWith('ja'));
+      if (hasJa) {
+        statusEl.textContent = "🔊 英日語音已就緒";
+        statusEl.style.color = "#166534";
+        statusEl.style.background = "#dcfce7";
+      } else {
+        statusEl.textContent = "🔊 假名發音相容模式";
+        statusEl.style.color = "#92400e";
+        statusEl.style.background = "#fef3c7";
+      }
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  let currentUtterance = null;
+  function speakText(text, lang, kanaFallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("您的瀏覽器不支援語音朗讀功能。");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+    if (cachedVoices.length === 0) {
+      cachedVoices = window.speechSynthesis.getVoices();
+    }
+
+    const prefix = lang.split('-')[0].toLowerCase();
+    const matchedVoice = cachedVoices.find(v => v.lang && v.lang.toLowerCase() === lang.toLowerCase())
+                      || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    const utter = new SpeechSynthesisUtterance();
+    utter.lang = lang;
+    utter.rate = 0.88;
+    utter.volume = 1.0;
+
+    if (matchedVoice) {
+      utter.voice = matchedVoice;
+      utter.text = (prefix === 'ja' && kanaFallback) ? kanaFallback : text;
+    } else if (prefix === 'ja' && kanaFallback) {
+      utter.text = kanaFallback;
+    } else {
+      utter.text = text;
+    }
+
+    currentUtterance = utter;
+    setTimeout(() => {
+      window.speechSynthesis.speak(utter);
+    }, 25);
+  }
+
+  function toggleMode(className, btnId, showText, hideText) {
+    document.body.classList.toggle(className);
+    const btn = document.getElementById(btnId);
+    btn.classList.toggle("active");
+    btn.textContent = document.body.classList.contains(className) ? showText : hideText;
+  }
+
+  function filterContent() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.querySelectorAll(".qa-card, .vocab-chip").forEach(el => {
+      const match = !q || el.textContent.toLowerCase().includes(q);
+      el.style.display = match ? "" : "none";
+    });
+  }
+
+  function jumpToTimestamp(seconds) {
+    const frame = document.getElementById("ytPlayerFrame");
+    const box = document.getElementById("video-player");
+    if (frame) {
+      frame.src = "https://www.youtube.com/embed/L1ETlgnoN9E?start=" + seconds + "&autoplay=1&rel=0";
+    }
+    if (box) {
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+</script>
+</body>
+</html>
